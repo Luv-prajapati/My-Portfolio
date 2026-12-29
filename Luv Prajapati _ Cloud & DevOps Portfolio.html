@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luv Prajapati | Cloud &amp; DevOps Engineer Portfolio</title>
+    <meta name="description" content="Personal portfolio of Luv Prajapati — B.Sc. CS-IT Graduate & Aspiring Cloud and DevOps Engineer skilled in AWS, Linux, Networking, Python, and Docker.">
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 CDN for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        aws: {
+                            amber: '#FF9900',
+                            amberLight: '#FFB84D',
+                        },
+                        cloud: {
+                            cyan: '#06B6D4',
+                            sky: '#38BDF8',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom minimal styles for scroll-reveal & subtle grid background -->
+    <style>
+        .bg-grid-pattern {
+            background-size: 36px 36px;
+            background-image: linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+        }
+        .dark .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(56, 189, 248, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-600 dark:selection:text-sky-300 transition-colors duration-300 overflow-x-hidden">
+
+    <!-- Subtle Background Glows & Grid -->
+    <div class="fixed inset-0 -z-10 bg-grid-pattern pointer-events-none"></div>
+    <div class="fixed top-0 left-1/4 -z-10 w-96 h-96 bg-sky-500/10 dark:bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="fixed bottom-0 right-1/4 -z-10 w-96 h-96 bg-amber-500/10 dark:bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- ========================================== -->
+    <!-- 1. STICKY NAVIGATION BAR                   -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo / Monogram -->
+                <a href="#about" class="flex items-center gap-2.5 group focus:outline-none">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-600 flex items-center justify-center text-white shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-cloud text-sm"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-mono text-sm sm:text-base font-semibold tracking-tight text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                            ~/luv-prajapati
+                        </span>
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 hidden sm:block">
+                            Cloud &amp; DevOps
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-1">
+                    <a href="#about" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-sky-600 dark:text-sky-400 bg-sky-500/10 transition-colors">About</a>
+                    <a href="#skills" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Skills</a>
+                    <a href="#projects" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Projects</a>
+                    <a href="#education" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Education</a>
+                    <a href="#contact" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Theme Toggle & Mobile Menu Button -->
+                <div class="flex items-center gap-2">
+                    <button id="theme-toggle" type="button" aria-label="Toggle Dark or Light Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-all focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-all focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">About</a>
+                <a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Skills</a>
+                <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Projects</a>
+                <a href="#education" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Education</a>
+                <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- ========================================== -->
+        <!-- 2. HERO SECTION                            -->
+        <!-- ========================================== -->
+        <section id="about" class="pt-12 pb-20 sm:pt-20 sm:pb-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Left Content Column -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Status Badge & Location Pill -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 text-xs sm:text-sm font-medium">
+                            <span class="relative flex h-2.5 w-2.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                            </span>
+                            Open to Cloud &amp; DevOps Opportunities
+                        </div>
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-200/70 dark:bg-slate-800/80 border border-slate-300/60 dark:border-slate-700/80 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-medium">
+                            <i class="fa-solid fa-location-dot text-sky-500"></i>
+                            Ahmedabad, Gujarat
+                        </div>
+                    </div>
+
+                    <!-- Name & Tagline -->
+                    <div class="space-y-3">
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                            Hi, I'm <span class="bg-gradient-to-r from-sky-500 via-cyan-400 to-amber-500 bg-clip-text text-transparent">Luv Prajapati</span>
+                        </h1>
+                        <p class="text-lg sm:text-xl font-semibold text-slate-700 dark:text-slate-200">
+                            B.Sc. CS-IT Graduate <span class="text-sky-500 mx-1">|</span> Aspiring Cloud &amp; DevOps Engineer
+                            <span class="block sm:inline-block mt-1 sm:mt-0 font-mono text-sm sm:text-base text-amber-600 dark:text-aws-amber font-medium sm:ml-2">
+                                (AWS • Linux • Docker)
+                            </span>
+                        </p>
+                    </div>
+
+                    <!-- Objective Summary -->
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+                        Computer Science and Information Technology graduate interested in Cloud Computing and AWS, seeking an entry-level Cloud or DevOps role. Eager to apply knowledge of cloud infrastructure, Linux, networking, and containerization while developing practical skills.
+                    </p>
+
+                    <!-- Primary CTAs & Quick Links -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-600 hover:from-sky-600 hover:to-cyan-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 transition-all hover:-translate-y-0.5">
+                            <i class="fa-solid fa-rocket"></i>
+                            View Projects
+                        </a>
+                        <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-sm sm:text-base border border-slate-300 dark:border-slate-700 shadow-sm transition-all hover:-translate-y-0.5">
+                            <i class="fa-regular fa-paper-plane text-sky-500"></i>
+                            Contact Me
+                        </a>
+                    </div>
+
+                    <!-- Quick Icon Links -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="mailto:lavprajapati999@gmail.com" aria-label="Email Luv Prajapati" title="Email: lavprajapati999@gmail.com" class="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:border-sky-500/50 transition-all shadow-sm">
+                            <i class="fa-solid fa-envelope text-lg"></i>
+                        </a>
+                        <a href="tel:+916353496622" aria-label="Call Luv Prajapati" title="Phone: +91 6353496622" class="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/50 transition-all shadow-sm">
+                            <i class="fa-solid fa-phone text-lg"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/luv-prajapati/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn: luv-prajapati" class="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-[#0A66C2] dark:hover:text-sky-400 hover:border-sky-500/50 transition-all shadow-sm">
+                            <i class="fa-brands fa-linkedin-in text-lg"></i>
+                        </a>
+                        <a href="https://github.com/Luv-prajapati" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" title="GitHub: Luv-prajapati" class="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-400 dark:hover:border-slate-500 transition-all shadow-sm">
+                            <i class="fa-brands fa-github text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Terminal Profile Card -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/80 shadow-2xl shadow-slate-900/20 dark:shadow-sky-950/40">
+                        <!-- Terminal Title Bar -->
+                        <div class="flex items-center justify-between px-4 py-3 bg-slate-800/90 border-b border-slate-700/80">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                <span class="ml-2 font-mono text-xs text-slate-400">luv@aws-cloud:~</span>
+                            </div>
+                            <button id="copy-terminal-btn" type="button" title="Copy terminal output" class="text-xs font-mono text-slate-400 hover:text-sky-400 flex items-center gap-1.5 px-2 py-1 rounded-md hover:bg-slate-700/60 transition-colors">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+
+                        <!-- Interactive Terminal Tabs -->
+                        <div class="flex items-center gap-1 px-3 pt-2.5 bg-slate-900 border-b border-slate-800 overflow-x-auto">
+                            <button type="button" data-term-tab="whoami" class="term-tab px-3 py-1.5 rounded-t-lg font-mono text-xs font-medium bg-slate-800 text-sky-400 border-t border-x border-slate-700/80 transition-colors whitespace-nowrap">
+                                $ whoami
+                            </button>
+                            <button type="button" data-term-tab="aws" class="term-tab px-3 py-1.5 rounded-t-lg font-mono text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap">
+                                $ aws-skills
+                            </button>
+                            <button type="button" data-term-tab="docker" class="term-tab px-3 py-1.5 rounded-t-lg font-mono text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap">
+                                $ docker ps
+                            </button>
+                        </div>
+
+                        <!-- Terminal Output Area -->
+                        <div class="p-5 font-mono text-xs sm:text-sm leading-relaxed text-slate-200 min-h-[260px] overflow-x-auto">
+                            <pre id="terminal-output" class="whitespace-pre-wrap break-words"></pre>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 3. TECHNICAL SKILLS SECTION                -->
+        <!-- ========================================== -->
+        <section id="skills" class="py-16 sm:py-24 border-t border-slate-200/80 dark:border-slate-800/80 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                        // Technical Arsenal
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">
+                        Skills &amp; Cloud Stack
+                    </h2>
+                </div>
+
+                <!-- Category Filter Tabs -->
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Skill Categories">
+                    <button type="button" data-skill-filter="all" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-sky-500 text-white shadow-md shadow-sky-500/20 transition-all">
+                        All
+                    </button>
+                    <button type="button" data-skill-filter="aws" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition-all">
+                        <i class="fa-brands fa-aws text-amber-500 mr-1"></i> AWS Cloud
+                    </button>
+                    <button type="button" data-skill-filter="devops-tools" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 transition-all">
+                        DevOps &amp; Tools
+                    </button>
+                    <button type="button" data-skill-filter="prog-os" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 transition-all">
+                        Programming &amp; OS
+                    </button>
+                    <button type="button" data-skill-filter="core-concepts" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 transition-all">
+                        Core Concepts
+                    </button>
+                </div>
+            </div>
+
+            <!-- Skills Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- AWS Cloud Card (Highlighted Prominently - Full Width on Desktop when All) -->
+                <div data-skill-category="aws" class="skill-card md:col-span-2 p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900/90 border border-amber-500/30 dark:border-amber-500/30 shadow-lg shadow-amber-500/5 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-amber-500/10 rounded-full blur-2xl -mr-12 -mt-12 pointer-events-none"></div>
+                    <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-600 dark:text-aws-amber">
+                                <i class="fa-brands fa-aws text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Amazon Web Services (AWS)</h3>
+                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Core cloud infrastructure, serverless, networking &amp; governance</p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full font-mono text-xs font-medium bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/25">
+                            12 Services
+                        </span>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25">EC2</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25">VPC</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25">IAM</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25">S3</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25">CloudFormation</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25">CloudWatch</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25">ECS</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25">Lambda</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25">CloudFront</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25">Amplify</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25">AWS Global View</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25">Billing and Cost Management</span>
+                    </div>
+                </div>
+
+                <!-- Programming Card -->
+                <div data-skill-category="prog-os" class="skill-card p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/40 transition-colors">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-center text-sky-600 dark:text-sky-400">
+                            <i class="fa-solid fa-code text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Programming</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">Python</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">HTML</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">CSS</span>
+                    </div>
+                </div>
+
+                <!-- Operating Systems Card -->
+                <div data-skill-category="prog-os" class="skill-card p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/40 transition-colors">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400">
+                            <i class="fa-brands fa-linux text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Operating Systems</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">Windows</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">Linux</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">Ubuntu</span>
+                    </div>
+                </div>
+
+                <!-- Tools Card -->
+                <div data-skill-category="devops-tools" class="skill-card p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/40 transition-colors">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                            <i class="fa-brands fa-docker text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Tools</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">Git</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">GitHub</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">Docker</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">Visual Studio Code</span>
+                    </div>
+                </div>
+
+                <!-- Core Concepts Card -->
+                <div data-skill-category="core-concepts" class="skill-card p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/40 transition-colors">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+                            <i class="fa-solid fa-network-wired text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Core Concepts</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Networking</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Linux Commands</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Cloud Infrastructure</span>
+                        <span class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Containerization</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soft Skills Strip -->
+            <div class="mt-8 p-5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-2.5 text-sm font-semibold text-slate-800 dark:text-slate-200">
+                    <i class="fa-solid fa-sparkles text-amber-500"></i>
+                    <span>Soft Skills</span>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                        <i class="fa-solid fa-lightbulb text-amber-500 text-xs"></i> Problem Solving
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                        <i class="fa-solid fa-users text-sky-500 text-xs"></i> Teamwork
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                        <i class="fa-solid fa-comments text-cyan-500 text-xs"></i> Communication
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                        <i class="fa-solid fa-arrows-rotate text-emerald-500 text-xs"></i> Adaptability
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 4. PROJECTS SECTION                        -->
+        <!-- ========================================== -->
+        <section id="projects" class="py-16 sm:py-24 border-t border-slate-200/80 dark:border-slate-800/80 reveal">
+            <div class="mb-10">
+                <span class="font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                    // Featured Work
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">
+                    Hands-On Projects
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                <!-- Project 1: Portfolio Website Deployment -->
+                <article class="flex flex-col rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-lg shadow-slate-200/40 dark:shadow-none overflow-hidden hover:border-sky-500/50 transition-all">
+                    <!-- Visual Header Banner -->
+                    <div class="p-6 bg-gradient-to-br from-sky-500/10 via-cyan-500/5 to-transparent border-b border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0">
+                                <i class="fa-brands fa-docker text-2xl"></i>
+                            </div>
+                            <div>
+                                <span class="font-mono text-xs text-sky-600 dark:text-sky-400">Containerized Web App</span>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Portfolio Website Deployment</h3>
+                            </div>
+                        </div>
+                        <a href="https://github.com/Luv-prajapati" target="_blank" rel="noopener noreferrer" aria-label="View Portfolio Website Deployment on GitHub" title="View on GitHub" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-800/90 hover:bg-sky-500 hover:text-white text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-mono font-medium transition-colors shrink-0">
+                            <i class="fa-brands fa-github"></i>
+                            <span class="hidden sm:inline">GitHub</span>
+                        </a>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <!-- Tech Stack Badges -->
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-lg font-mono text-xs font-medium bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">HTML</span>
+                                <span class="px-3 py-1 rounded-lg font-mono text-xs font-medium bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">CSS</span>
+                                <span class="px-3 py-1 rounded-lg font-mono text-xs font-medium bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">Docker</span>
+                            </div>
+
+                            <!-- Resume Bullet Points -->
+                            <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-sky-500 mt-1 text-xs shrink-0"></i>
+                                    <span>Created a personal portfolio website using HTML and CSS to present projects and technical skills.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-sky-500 mt-1 text-xs shrink-0"></i>
+                                    <span>Created a Dockerfile to define the website image setup.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-sky-500 mt-1 text-xs shrink-0"></i>
+                                    <span>Built a Docker image and ran a container with port mapping to access the website through a browser.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-sky-500 mt-1 text-xs shrink-0"></i>
+                                    <span>Practiced Docker commands for building images, starting containers, and managing containerized applications.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Interactive Dockerfile & Commands Drawer -->
+                        <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800">
+                            <button id="toggle-dockerfile-btn" type="button" aria-expanded="false" class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200/80 dark:hover:bg-slate-800 text-xs sm:text-sm font-mono font-medium text-slate-800 dark:text-sky-300 transition-colors">
+                                <span class="flex items-center gap-2">
+                                    <i class="fa-solid fa-terminal text-sky-500"></i>
+                                    View Sample Dockerfile &amp; Commands
+                                </span>
+                                <i id="dockerfile-chevron" class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                            </button>
+
+                            <div id="dockerfile-drawer" class="hidden mt-3 rounded-xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs text-slate-200 overflow-x-auto">
+                                <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800 text-slate-400">
+                                    <span>Dockerfile &amp; CLI</span>
+                                    <button id="copy-docker-btn" type="button" class="hover:text-sky-400 transition-colors flex items-center gap-1">
+                                        <i class="fa-regular fa-copy"></i> Copy
+                                    </button>
+                                </div>
+<pre id="docker-snippet" class="leading-relaxed text-slate-300"><span class="text-slate-500"># Dockerfile</span>
+<span class="text-sky-400">FROM</span> nginx:alpine
+<span class="text-sky-400">COPY</span> . /usr/share/nginx/html
+<span class="text-sky-400">EXPOSE</span> 80
+
+<span class="text-slate-500"># Build &amp; Run Commands</span>
+<span class="text-emerald-400">$</span> docker build -t luv-portfolio:latest .
+<span class="text-emerald-400">$</span> docker run -d -p 8080:80 --name portfolio-web luv-portfolio:latest
+<span class="text-emerald-400">$</span> docker ps</pre>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2: Bank Management System -->
+                <article class="flex flex-col rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-lg shadow-slate-200/40 dark:shadow-none overflow-hidden hover:border-amber-500/50 transition-all">
+                    <!-- Visual Header Banner -->
+                    <div class="p-6 bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent border-b border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-600 dark:text-aws-amber shrink-0">
+                                <i class="fa-brands fa-python text-2xl"></i>
+                            </div>
+                            <div>
+                                <span class="font-mono text-xs text-amber-600 dark:text-amber-400">CLI Application</span>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Bank Management System</h3>
+                            </div>
+                        </div>
+                        <a href="https://github.com/Luv-prajapati" target="_blank" rel="noopener noreferrer" aria-label="View Bank Management System on GitHub" title="View on GitHub" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-800/90 hover:bg-amber-500 hover:text-white text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-mono font-medium transition-colors shrink-0">
+                            <i class="fa-brands fa-github"></i>
+                            <span class="hidden sm:inline">GitHub</span>
+                        </a>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <!-- Tech Stack Badges -->
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-lg font-mono text-xs font-medium bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20">Python</span>
+                                <span class="px-3 py-1 rounded-lg font-mono text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">File Handling</span>
+                            </div>
+
+                            <!-- Resume Bullet Points -->
+                            <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-amber-500 mt-1 text-xs shrink-0"></i>
+                                    <span>Developed a banking application supporting account creation, deposits, withdrawals, and balance inquiries.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-amber-500 mt-1 text-xs shrink-0"></i>
+                                    <span>Used Python functions, conditional statements, and loops to implement banking operations.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-amber-500 mt-1 text-xs shrink-0"></i>
+                                    <span>Applied file handling to store and retrieve account information.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-amber-500 mt-1 text-xs shrink-0"></i>
+                                    <span>Practiced problem-solving, program logic, and basic application development using Python.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Core Features Mini-Strip -->
+                        <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                            <div class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/70 text-xs font-medium text-slate-700 dark:text-slate-300">
+                                <i class="fa-solid fa-user-plus text-amber-500 block mb-1"></i> Accounts
+                            </div>
+                            <div class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/70 text-xs font-medium text-slate-700 dark:text-slate-300">
+                                <i class="fa-solid fa-arrow-down text-emerald-500 block mb-1"></i> Deposits
+                            </div>
+                            <div class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/70 text-xs font-medium text-slate-700 dark:text-slate-300">
+                                <i class="fa-solid fa-arrow-up text-rose-500 block mb-1"></i> Withdrawals
+                            </div>
+                            <div class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/70 text-xs font-medium text-slate-700 dark:text-slate-300">
+                                <i class="fa-solid fa-file-lines text-sky-500 block mb-1"></i> File I/O
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 5. EDUCATION TIMELINE SECTION              -->
+        <!-- ========================================== -->
+        <section id="education" class="py-16 sm:py-24 border-t border-slate-200/80 dark:border-slate-800/80 reveal">
+            <div class="mb-12">
+                <span class="font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                    // Academic Background
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">
+                    Education
+                </h2>
+            </div>
+
+            <!-- Vertical Timeline -->
+            <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 sm:ml-4 space-y-10">
+
+                <!-- Item 1: Silver Oak University -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-sky-500 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/40 transition-colors">
+                        <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Silver Oak University</h3>
+                                <p class="text-sm sm:text-base font-medium text-sky-600 dark:text-sky-400">B.Sc. Computer Science and Information Technology</p>
+                            </div>
+                            <div class="flex flex-col sm:items-end gap-1">
+                                <span class="px-3 py-1 rounded-full font-mono text-xs font-medium bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
+                                    2023 – 2026
+                                </span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">
+                                    <i class="fa-solid fa-location-dot mr-1"></i>Ahmedabad, Gujarat
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs sm:text-sm font-semibold my-3">
+                            <i class="fa-solid fa-award"></i> CGPA: 7.43 / 10
+                        </div>
+
+                        <div class="mt-3">
+                            <p class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Relevant Coursework</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Computer Networks</span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Operating Systems</span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Cloud Computing</span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Python Programming</span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Linux Fundamentals</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2: HSC Class XII -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/40 transition-colors">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Shree K. V. Patel Memorial High School</h3>
+                                <p class="text-sm sm:text-base font-medium text-slate-700 dark:text-slate-300">Higher Secondary Certificate (HSC), Class XII - GSHSEB</p>
+                            </div>
+                            <div class="flex flex-col sm:items-end gap-1">
+                                <span class="px-3 py-1 rounded-full font-mono text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                    May 2023
+                                </span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">
+                                    <i class="fa-solid fa-location-dot mr-1"></i>Patan, Gujarat
+                                </span>
+                            </div>
+                        </div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-semibold mt-3">
+                            Percentage: 60.27%
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3: SSC Class X -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-sky-500/40 transition-colors">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Shree K. V. Patel Memorial High School</h3>
+                                <p class="text-sm sm:text-base font-medium text-slate-700 dark:text-slate-300">Secondary School Certificate (SSC), Class X - GSHSEB</p>
+                            </div>
+                            <div class="flex flex-col sm:items-end gap-1">
+                                <span class="px-3 py-1 rounded-full font-mono text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                    April 2021
+                                </span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">
+                                    <i class="fa-solid fa-location-dot mr-1"></i>Patan, Gujarat
+                                </span>
+                            </div>
+                        </div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-semibold mt-3">
+                            Percentage: 65.83%
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 6. CONTACT SECTION                         -->
+        <!-- ========================================== -->
+        <section id="contact" class="py-16 sm:py-24 border-t border-slate-200/80 dark:border-slate-800/80 reveal">
+            <div class="max-w-3xl mx-auto">
+                <div class="mb-10 text-center">
+                    <span class="font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                        // Get In Touch
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">
+                        Contact Me
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-xl mx-auto">
+                        Looking for an enthusiastic entry-level Cloud or DevOps Engineer? Feel free to reach out directly via email, phone, or connect on LinkedIn and GitHub.
+                    </p>
+                </div>
+
+                <!-- Centered Direct Contact Cards -->
+                <div class="space-y-4">
+                    <!-- Email Card -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shadow-sm hover:border-sky-500/40 transition-colors">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Email</p>
+                                <a href="mailto:lavprajapati999@gmail.com" class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:text-sky-500 truncate block">
+                                    lavprajapati999@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                        <button type="button" data-copy="lavprajapati999@gmail.com" class="copy-btn px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-500 hover:text-white text-slate-600 dark:text-slate-300 text-xs font-medium transition-colors shrink-0">
+                            <i class="fa-regular fa-copy mr-1"></i> Copy
+                        </button>
+                    </div>
+
+                    <!-- Phone Card -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shadow-sm hover:border-emerald-500/40 transition-colors">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Phone</p>
+                                <a href="tel:+916353496622" class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:text-emerald-500 truncate block">
+                                    +91 6353496622
+                                </a>
+                            </div>
+                        </div>
+                        <button type="button" data-copy="+91 6353496622" class="copy-btn px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white text-slate-600 dark:text-slate-300 text-xs font-medium transition-colors shrink-0">
+                            <i class="fa-regular fa-copy mr-1"></i> Copy
+                        </button>
+                    </div>
+
+                    <!-- Location Card -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shadow-sm hover:border-amber-500/40 transition-colors">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Location</p>
+                                <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white truncate">
+                                    Ahmedabad, Gujarat
+                                </p>
+                            </div>
+                        </div>
+                        <button type="button" data-copy="Ahmedabad, Gujarat" class="copy-btn px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-white text-slate-600 dark:text-slate-300 text-xs font-medium transition-colors shrink-0">
+                            <i class="fa-regular fa-copy mr-1"></i> Copy
+                        </button>
+                    </div>
+
+                    <!-- Two Side-by-Side Full-Width Social Links -->
+                    <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <a href="https://www.linkedin.com/in/luv-prajapati/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2.5 p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 hover:bg-slate-50 dark:hover:bg-slate-800/80 text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-200 shadow-sm transition-all">
+                            <i class="fa-brands fa-linkedin text-[#0A66C2] dark:text-sky-400 text-lg"></i>
+                            LinkedIn
+                        </a>
+                        <a href="https://github.com/Luv-prajapati" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2.5 p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-slate-500/50 hover:bg-slate-50 dark:hover:bg-slate-800/80 text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-200 shadow-sm transition-all">
+                            <i class="fa-brands fa-github text-slate-900 dark:text-white text-lg"></i>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 7. FOOTER                                  -->
+    <!-- ========================================== -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-950/60 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm font-medium text-slate-700 dark:text-slate-300 text-center sm:text-left">
+                &copy; <span id="current-year">2026</span> Luv Prajapati. Built for Cloud &amp; DevOps.
+            </p>
+
+            <div class="flex items-center gap-4">
+                <span class="font-mono text-xs text-slate-500 dark:text-slate-400 text-center sm:text-right">
+                    Ahmedabad, Gujarat &bull; AWS &bull; Docker &bull; Linux
+                </span>
+                <a href="#about" aria-label="Back to top" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-sky-500 hover:text-white text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 text-xs transition-all">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-sm font-medium shadow-xl border border-slate-700">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VANILLA JAVASCRIPT                         -->
+    <!-- ========================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set dynamic copyright year
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // ------------------------------------------
+            // 1. Dark / Light Theme Toggle
+            // ------------------------------------------
+            const htmlEl = document.documentElement;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+
+            function updateThemeIcon() {
+                if (htmlEl.classList.contains('dark')) {
+                    themeIcon.className = 'fa-solid fa-sun text-sm';
+                } else {
+                    themeIcon.className = 'fa-solid fa-moon text-sm';
+                }
+            }
+
+            // Load saved theme preference (default is dark)
+            try {
+                const savedTheme = localStorage.getItem('luv-portfolio-theme');
+                if (savedTheme === 'light') {
+                    htmlEl.classList.remove('dark');
+                } else {
+                    htmlEl.classList.add('dark');
+                }
+            } catch (e) {
+                // Fallback if localStorage is restricted
+            }
+            updateThemeIcon();
+
+            themeToggleBtn.addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                updateThemeIcon();
+                try {
+                    localStorage.setItem('luv-portfolio-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+                } catch (e) {}
+            });
+
+            // ------------------------------------------
+            // 2. Mobile Navigation Menu
+            // ------------------------------------------
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars text-sm' : 'fa-solid fa-xmark text-sm';
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuIcon.className = 'fa-solid fa-bars text-sm';
+                });
+            });
+
+            // ------------------------------------------
+            // 3. Toast & Safe Clipboard Helper
+            // ------------------------------------------
+            const toastEl = document.getElementById('toast');
+            const toastMsgEl = document.getElementById('toast-message');
+            let toastTimer;
+
+            function showToast(message) {
+                toastMsgEl.textContent = message;
+                toastEl.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+                toastEl.classList.add('translate-y-0', 'opacity-100');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                    toastEl.classList.remove('translate-y-0', 'opacity-100');
+                }, 2800);
+            }
+
+            function copyToClipboard(text, label) {
+                try {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = text;
+                    textarea.style.position = 'fixed';
+                    textarea.style.opacity = '0';
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    showToast(label || 'Copied to clipboard!');
+                } catch (err) {
+                    showToast('Unable to copy automatically.');
+                }
+            }
+
+            // Contact copy buttons
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const value = btn.getAttribute('data-copy');
+                    copyToClipboard(value, `Copied: ${value}`);
+                });
+            });
+
+            // ------------------------------------------
+            // 4. Interactive Terminal Profile Card
+            // ------------------------------------------
+            const terminalOutput = document.getElementById('terminal-output');
+            const termTabs = document.querySelectorAll('.term-tab');
+            const copyTerminalBtn = document.getElementById('copy-terminal-btn');
+
+            const terminalData = {
+                whoami: {
+                    plain: `{
+  "name": "Luv Prajapati",
+  "role": "Aspiring Cloud & DevOps Engineer",
+  "degree": "B.Sc. CS-IT (2023 - 2026)",
+  "university": "Silver Oak University",
+  "location": "Ahmedabad, Gujarat",
+  "status": "Open to Opportunities"
+}`,
+                    html: `<span class="text-emerald-400">luv@aws-cloud:~$</span> cat profile.json\n<span class="text-slate-400">{</span>
+  <span class="text-sky-400">"name"</span>: <span class="text-amber-300">"Luv Prajapati"</span>,
+  <span class="text-sky-400">"role"</span>: <span class="text-amber-300">"Aspiring Cloud &amp; DevOps Engineer"</span>,
+  <span class="text-sky-400">"degree"</span>: <span class="text-amber-300">"B.Sc. CS-IT (2023 - 2026)"</span>,
+  <span class="text-sky-400">"university"</span>: <span class="text-amber-300">"Silver Oak University"</span>,
+  <span class="text-sky-400">"location"</span>: <span class="text-amber-300">"Ahmedabad, Gujarat"</span>,
+  <span class="text-sky-400">"status"</span>: <span class="text-emerald-400">"Open to Opportunities"</span>
+<span class="text-slate-400">}</span>`
+                },
+                aws: {
+                    plain: `AWS Services:
+- Compute: EC2, ECS, Lambda
+- Networking & CDN: VPC, CloudFront
+- Storage & Hosting: S3, Amplify
+- Governance & IaC: IAM, CloudFormation, CloudWatch, AWS Global View, Billing & Cost Management`,
+                    html: `<span class="text-emerald-400">luv@aws-cloud:~$</span> aws-skills --list\n<span class="text-amber-400 font-semibold">[AWS Cloud Stack]</span>
+<span class="text-sky-400">▸ Compute:</span>     EC2, ECS, Lambda
+<span class="text-sky-400">▸ Networking:</span>  VPC, CloudFront
+<span class="text-sky-400">▸ Storage:</span>     S3, Amplify
+<span class="text-sky-400">▸ IaC &amp; Ops:</span>   CloudFormation, CloudWatch, IAM
+<span class="text-sky-400">▸ Cost &amp; View:</span> AWS Global View, Billing &amp; Cost Mgmt`
+                },
+                docker: {
+                    plain: `CONTAINER ID   IMAGE                  STATUS        PORTS
+a1b2c3d4e5f6   luv-portfolio:latest   Up 2 hours    0.0.0.0:8080->80/tcp`,
+                    html: `<span class="text-emerald-400">luv@aws-cloud:~$</span> docker ps\n<span class="text-slate-400">CONTAINER ID   IMAGE                  STATUS       PORTS</span>
+<span class="text-cyan-400">a1b2c3d4e5f6</span>   <span class="text-amber-300">luv-portfolio:latest</span>   <span class="text-emerald-400">Up 2 hours</span>   0.0.0.0:8080-&gt;80/tcp
+
+<span class="text-slate-400"># Containerized static portfolio running on Nginx Alpine</span>`
+                }
+            };
+
+            let activeTermKey = 'whoami';
+            terminalOutput.innerHTML = terminalData.whoami.html;
+
+            termTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    activeTermKey = tab.getAttribute('data-term-tab');
+                    termTabs.forEach(t => {
+                        t.classList.remove('bg-slate-800', 'text-sky-400', 'border-t', 'border-x', 'border-slate-700/80');
+                        t.classList.add('text-slate-400');
+                    });
+                    tab.classList.add('bg-slate-800', 'text-sky-400', 'border-t', 'border-x', 'border-slate-700/80');
+                    tab.classList.remove('text-slate-400');
+                    terminalOutput.innerHTML = terminalData[activeTermKey].html;
+                });
+            });
+
+            copyTerminalBtn.addEventListener('click', () => {
+                copyToClipboard(terminalData[activeTermKey].plain, 'Terminal output copied!');
+            });
+
+            // ------------------------------------------
+            // 5. Skill Category Filter Tabs
+            // ------------------------------------------
+            const filterBtns = document.querySelectorAll('.skill-filter-btn');
+            const skillCards = document.querySelectorAll('.skill-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-skill-filter');
+
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-sky-500', 'text-white', 'shadow-md', 'shadow-sky-500/20');
+                        b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+                    });
+                    btn.classList.add('bg-sky-500', 'text-white', 'shadow-md', 'shadow-sky-500/20');
+                    btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+
+                    skillCards.forEach(card => {
+                        const category = card.getAttribute('data-skill-category');
+                        if (filter === 'all' || category === filter) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // ------------------------------------------
+            // 6. Dockerfile Preview Drawer Toggle
+            // ------------------------------------------
+            const toggleDockerBtn = document.getElementById('toggle-dockerfile-btn');
+            const dockerDrawer = document.getElementById('dockerfile-drawer');
+            const dockerChevron = document.getElementById('dockerfile-chevron');
+            const copyDockerBtn = document.getElementById('copy-docker-btn');
+            const dockerSnippet = document.getElementById('docker-snippet');
+
+            toggleDockerBtn.addEventListener('click', () => {
+                const isHidden = dockerDrawer.classList.toggle('hidden');
+                toggleDockerBtn.setAttribute('aria-expanded', String(!isHidden));
+                dockerChevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+            });
+
+            copyDockerBtn.addEventListener('click', () => {
+                copyToClipboard(dockerSnippet.textContent, 'Dockerfile & commands copied!');
+            });
+
+            // ------------------------------------------
+            // 7. Scroll-Reveal IntersectionObserver
+            // ------------------------------------------
+            // 7. Scroll-Reveal & Active Nav Highlighting
+            // ------------------------------------------
+            const revealElements = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+
+                revealElements.forEach(el => observer.observe(el));
+            } else {
+                revealElements.forEach(el => el.classList.add('active'));
+            }
+
+            const sections = document.querySelectorAll('main section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            function highlightActiveNav() {
+                let currentId = 'about';
+                const scrollPos = window.scrollY + 140;
+
+                sections.forEach(section => {
+                    if (scrollPos >= section.offsetTop) {
+                        currentId = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    const isMatch = link.getAttribute('href') === `#${currentId}`;
+                    if (isMatch) {
+                        link.classList.add('text-sky-600', 'dark:text-sky-400', 'bg-sky-500/10');
+                        link.classList.remove('text-slate-600', 'dark:text-slate-300');
+                    } else {
+                        link.classList.remove('text-sky-600', 'dark:text-sky-400', 'bg-sky-500/10');
+                        link.classList.add('text-slate-600', 'dark:text-slate-300');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', highlightActiveNav, { passive: true });
+            highlightActiveNav();
+        });
+    </script>
+</body>
+</html>
